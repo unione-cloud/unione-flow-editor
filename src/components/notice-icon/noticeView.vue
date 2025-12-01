@@ -164,23 +164,23 @@ function loadUmsCategory() {
   if (category) {
     umsCategory.value = JSON.parse(category)
   } else {
-    axios
-      .admin({
-        url: '/api/ums/category/find',
-        method: 'post',
-        data: {
-          page: 1,
-          pageSize: 1000,
-          body: {}
-        }
-      })
-      .then((res: any) => {
-        umsCategory.value = {}
-        res.body.forEach((item: any) => {
-          umsCategory.value[item.id] = item
-        })
-        session.setStorage('unione_ums_category', JSON.stringify(umsCategory.value))
-      })
+    // axios
+    //   .admin({
+    //     url: '/api/ums/category/find',
+    //     method: 'post',
+    //     data: {
+    //       page: 1,
+    //       pageSize: 1000,
+    //       body: {}
+    //     }
+    //   })
+    //   .then((res: any) => {
+    //     umsCategory.value = {}
+    //     res.body.forEach((item: any) => {
+    //       umsCategory.value[item.id] = item
+    //     })
+    //     session.setStorage('unione_ums_category', JSON.stringify(umsCategory.value))
+    //   })
   }
 }
 

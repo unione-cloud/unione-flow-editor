@@ -1,10 +1,6 @@
 <template>
-  <a-dropdown
-    v-if="principal && principal.id"
-    class="unione-avatar-dropdown"
-    placement="bottomRight"
-    overlayClassName="avatar-dropdown-container"
-  >
+  <a-dropdown v-if="principal && principal.id" class="unione-avatar-dropdown" placement="bottomRight"
+    overlayClassName="avatar-dropdown-container">
     <span>
       <a-avatar size="small" :src="principal.avatar || '/avatar.png'" class="unione-avatar" />
       <span class="unione-avatar-name anticon">{{
@@ -15,8 +11,8 @@
       <a-menu class="unione-dropdown-menu" :selected-keys="[]">
         <!-- <a-menu-item v-if="menu" key="center" @click="handleToCenter">
           <template #icon><user-outlined /></template>
-          个人中心
-        </a-menu-item> -->
+个人中心
+</a-menu-item> -->
         <a-menu-item v-if="menu" key="settings" @click="handleToSettings">
           <template #icon><setting-outlined /></template>
           个人设置
@@ -30,7 +26,7 @@
     </template>
   </a-dropdown>
   <span v-else>
-    <a-spin size="small" :style="{ marginLeft: 8, marginRight: 8 }" />
+    <a-avatar size="small" :src="'/avatar.png'" class="unione-avatar" />
   </span>
 </template>
 

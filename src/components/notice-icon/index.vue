@@ -123,24 +123,24 @@ function toggle() {
 
 function doQuery() {
   pagination.value.current = 1
-  axios
-    .admin({
-      url: '/api/ums/message/mine',
-      method: 'post',
-      data: {
-        page: pagination.value.current,
-        pageSize: pagination.value.pageSize,
-        keywords: keywords.value,
-        body: {
-          viewSts: 0,
-          types: umstypeValue.value != '-1' ? umstypeValue.value : null
-        }
-      }
-    })
-    .then((res: any) => {
-      messageList.value = res.body
-      pagination.value.total = res.total
-    })
+  // axios
+  //   .admin({
+  //     url: '/api/ums/message/mine',
+  //     method: 'post',
+  //     data: {
+  //       page: pagination.value.current,
+  //       pageSize: pagination.value.pageSize,
+  //       keywords: keywords.value,
+  //       body: {
+  //         viewSts: 0,
+  //         types: umstypeValue.value != '-1' ? umstypeValue.value : null
+  //       }
+  //     }
+  //   })
+  //   .then((res: any) => {
+  //     messageList.value = res.body
+  //     pagination.value.total = res.total
+  //   })
 }
 
 function loadUmsCategory() {
@@ -148,23 +148,23 @@ function loadUmsCategory() {
   if (category) {
     umsCategory.value = JSON.parse(category)
   } else {
-    axios
-      .admin({
-        url: '/api/ums/category/find',
-        method: 'post',
-        data: {
-          page: 1,
-          pageSize: 1000,
-          body: {}
-        }
-      })
-      .then((res: any) => {
-        umsCategory.value = {}
-        res.body.forEach((item: any) => {
-          umsCategory.value[item.id] = item
-        })
-        session.setStorage('unione_ums_category', JSON.stringify(umsCategory.value))
-      })
+    // axios
+    //   .admin({
+    //     url: '/api/ums/category/find',
+    //     method: 'post',
+    //     data: {
+    //       page: 1,
+    //       pageSize: 1000,
+    //       body: {}
+    //     }
+    //   })
+    //   .then((res: any) => {
+    //     umsCategory.value = {}
+    //     res.body.forEach((item: any) => {
+    //       umsCategory.value[item.id] = item
+    //     })
+    //     session.setStorage('unione_ums_category', JSON.stringify(umsCategory.value))
+    //   })
   }
 }
 
