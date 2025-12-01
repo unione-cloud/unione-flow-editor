@@ -1,23 +1,22 @@
 <template>
   <div class="unione-flow-editor">
 
-    <UFEditor ref="ufEditor" :value="ufmValue" :toolbar="toolbar" model="edit">
-      <template #flow="{ data }">
-        {{ data }}
+    <UFEditor ref="ufEditor" :value="ufmValue" :toolbar="toolbar" model="edit" @active:change="handleActiveChange">
+      <template #flow>
         <unione-form :form="flowFormDef" ref="flowFormRef"></unione-form>
       </template>
-      <template #node="{ data }">
-        {{ data }}
+      <template #node>
+        <unione-form :form="nodeFormDef" ref="nodeFormRef" style="padding-top:0;"></unione-form>
       </template>
-      <template #edge="{ data }">
-        {{ data }}
+      <template #edge>
+        <unione-form :form="edgeFormDef" ref="edgeFormRef"></unione-form>
       </template>
     </UFEditor>
 
   </div>
 </template>
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { nextTick, onMounted, ref } from 'vue'
 import { Graph } from '@antv/x6'
 import { UFEditor, registerNode, registerOpts } from 'unione-flow-vue'
 import Custome from './node.vue'
@@ -190,10 +189,6 @@ const flowFormDef = ref({
       layout: 'vertical',
       options: [
         {
-          label: '启用签名',
-          value: 'sign'
-        },
-        {
           label: '允许评论',
           value: 'comment'
         },
@@ -266,11 +261,11 @@ const flowFormDef = ref({
       layout: 'vertical',
       options: [
         {
-          label: '不允许归档',
+          label: '关闭',
           value: '0'
         },
         {
-          label: '允许归档',
+          label: '开启',
           value: '1'
         }
       ]
@@ -309,11 +304,304 @@ const flowFormDef = ref({
   }
 })
 
+const nodeFormRef = ref<any>(null)
+const nodeFormDef = ref({
+  widgets: [{
+    widget: 'unione-tabs',
+    props: {
+      size: 'small'
+    },
+    widgets: [{
+      title: '基本信息',
+      widgets: [{
+        name: 'formType',
+        title: '表单类型',
+        widget: 'unione-form-item',
+        control: 'unione-radio-box',
+        value: 'dynamic',
+        props: {
+          options: [
+            {
+              label: '动态表单',
+              value: 'dynamic'
+            },
+            {
+              label: '自定义表单',
+              value: 'custom'
+            }
+          ]
+        }
+      }, {
+        name: 'formDefid',
+        title: '关联表单',
+        widget: 'unione-form-item',
+        control: 'unione-select-box',
+        props: {
+          help: '请选择动态表单，若为空则使用流程前置节点绑定的表单'
+        },
+        event: {
+          visible: (val: any, formValue: any) => {
+            return formValue.formType === 'dynamic'
+          }
+        }
+      }, {
+        name: 'formUrl',
+        title: '自定义表单URL',
+        widget: 'unione-form-item',
+        props: {
+          help: '请输入自定义表单的URL,通过url参数获取流程sn(fsn)，实例id(fid)，业务id(bid)等参数，若为空则使用流程前置节点绑定的表单'
+        },
+        event: {
+          visible: (val: any, formValue: any) => {
+            return formValue.formType === 'custom'
+          }
+        }
+      }, {
+        title: '审批设置',
+        name: 'approveHandler',
+        widget: 'unione-form-item',
+        control: 'unione-radio-box',
+        props: {
+          options: [{
+            label: '指定成员',
+            value: 'specify'
+          }, {
+            label: '发起者本人',
+            value: 'starter'
+          }, {
+            label: '上级责任人',
+            value: 'superior'
+          }, {
+            label: '表单变量',
+            value: 'formVar'
+          }, {
+            label: '流程环节',
+            value: 'flowNode'
+          }, {
+            label: '数据接口',
+            value: 'dataApi'
+          }, {
+            label: '逐级审批',
+            value: 'chain',
+          }]
+        }
+      }, {
+        title: '审批方式',
+        name: 'approveType',
+        widget: 'unione-form-item',
+        control: 'unione-radio-box',
+        props: {
+          layout: 'vertical',
+          options: [{
+            label: '或签',
+            value: 'one',
+            help: '或签，当前审批节点所有候选人中任意一个审批通过即可'
+          }, {
+            label: '会签',
+            value: 'all',
+            help: '会签，当前审批节点所有候选人都需要审批通过（无序）'
+          }, {
+            label: '依次审批',
+            value: 'queue',
+            help: '依次审批，当前审批节点所有候选人依次审批，直到所有候选人都审批完成'
+          }]
+        }
+      }, {
+        title: '会签规则',
+        name: 'approveAllRule',
+        widget: 'unione-form-item',
+        control: 'unione-radio-box',
+        props: {
+          layout: 'vertical',
+          options: [{
+            label: '按人数',
+            value: 'one'
+          }, {
+            label: '按比例',
+            value: 'all'
+          }]
+        },
+        event: {
+          visible: (val: any, formValue: any) => {
+            return formValue.approveType === 'all'
+          }
+        }
+      }, {
+        title: '计算方式',
+        name: 'approveAllExec',
+        widget: 'unione-form-item',
+        control: 'unione-radio-box',
+        props: {
+          options: [{
+            label: '实时计算',
+            value: 'realTime',
+            help: '实时计算，会签审批时，会根据当前审批节点所有候选人的审批状态实时计算是否通过'
+          }, {
+            label: '延后计算',
+            value: 'delay',
+            help: '延后计算，会签审批时，会根据当前审批节点所有候选人的审批状态，在所有候选人都审批完成后，再根据会签规则计算是否通过'
+          }]
+        },
+        event: {
+          visible: (val: any, formValue: any) => {
+            return formValue.approveType === 'all'
+          }
+        }
+      }, {
+        title: '自动审批',
+        name: 'approveAuto',
+        widget: 'unione-form-item',
+        control: 'unione-radio-box',
+        props: {
+          layout: 'vertical',
+          options: [{
+            label: '开启',
+            value: '1'
+          }, {
+            label: '关闭',
+            value: '0'
+          }]
+        }
+      }, {
+        title: '审批意见',
+        name: 'approveOpinion',
+        widget: 'unione-form-item',
+        control: 'unione-check-box',
+        props: {
+          layout: 'vertical',
+          options: [{
+            label: '启用签名',
+            value: 'sign'
+          }, {
+            label: '启用附件',
+            value: 'attach'
+          }, {
+            label: '启用扩展字段',
+            value: 'extend'
+          }]
+        }
+      }, {
+        name: 'approveExtend',
+        widget: 'unione-form-item',
+        control: 'unione-select-box',
+        props: {
+          placeholder: '请选择扩展字段',
+          options: []
+        },
+        event: {
+          visible: (val: any, formValue: any) => {
+            return !!(formValue.approveOpinion && formValue.approveOpinion.includes('extend'))
+          }
+        }
+      }, {
+        title: '抄送设置',
+        name: 'copyOption'
+      }]
+    }, {
+      title: '高级设置',
+      widgets: [{
+        title: '操作设置',
+        name: 'opts',
+        widget: 'unione-form-item',
+        control: 'unione-page-btn-setting',
+        value: [{
+          name: 'agree',
+          enable: true,
+          title: '同意',
+          label: '同意'
+        }, {
+          name: 'reject',
+          enable: true,
+          title: '拒绝',
+          label: '拒绝'
+        }, {
+          name: 'back',
+          enable: true,
+          title: '退回',
+          label: '退回'
+        }, {
+          name: 'addSign',
+          enable: true,
+          title: '加签',
+          label: '加签'
+        }, {
+          name: 'transfer',
+          enable: true,
+          title: '转审',
+          label: '转审'
+        }, {
+          name: 'assist',
+          enable: true,
+          title: '协办',
+          label: '协办'
+        }, {
+          name: 'save',
+          enable: true,
+          title: '暂存',
+          label: '暂存'
+        }],
+        props: {
+          preset: ['save', 'back', 'addSign', 'transfer', 'assist', 'agree', 'reject'],
+          uncheckable: [],
+        }
+      }]
+    }, {
+      title: '事件设置',
+      widgets: []
+    }, {
+      title: '流程通知',
+      widgets: []
+    }, {
+      title: '超时设置',
+      widgets: []
+    }]
+  }],
+  setting: {
+    showColumn: 1,
+    labelWidth: 6,
+    labelAlign: 'top',
+  }
+})
+
+const edgeFormRef = ref<any>(null)
+const edgeFormDef = ref({
+  fields: [{
+    name: 'runExpress',
+    title: '执行条件',
+    value: '',
+  }, {
+    name: 'ignorExpress',
+    title: '忽略条件',
+    value: '',
+  }],
+  setting: {
+    showColumn: 1,
+    labelWidth: 6,
+    labelAlign: 'top',
+  }
+})
+
+function handleActiveChange(activeObj: any) {
+  if (activeObj?.edge) {
+    nextTick(() => {
+      edgeFormRef.value.setValue(activeObj.edge.data)
+    })
+  }
+  if (activeObj?.node) {
+    nextTick(() => {
+      nodeFormRef.value.setValue(activeObj.node.data)
+    })
+  }
+}
+
 
 
 onMounted(() => {
 
+  // 流程设置
   flowFormRef.value.setValue(ufmValue.value.setting)
+
+
 
 })
 
@@ -342,6 +630,16 @@ onMounted(() => {
       background-color: #1890ff;
       margin-right: 4px;
     }
+
+    .ant-tabs-nav {
+      margin-bottom: 5px;
+
+      .ant-tabs-tab {
+        margin-left: 0;
+        margin-right: 15px;
+      }
+    }
+
   }
 
 }
