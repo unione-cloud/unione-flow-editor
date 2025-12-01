@@ -56,12 +56,144 @@
       "title": "泳道1",
       "attr": {
         "position": {
-          "x": 10,
-          "y": 70
+          "x": 30,
+          "y": 30
         },
         "size": {
-          "width": 500,
+          "width": 1140,
           "height": 240
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "子流程",
+        "info": "流程名称",
+        "status": "error",
+        "formType": "dynamic",
+        "opts": [
+          {
+            "name": "agree",
+            "enable": true,
+            "title": "同意",
+            "label": "同意"
+          },
+          {
+            "name": "reject",
+            "enable": true,
+            "title": "拒绝",
+            "label": "拒绝"
+          },
+          {
+            "name": "back",
+            "enable": true,
+            "title": "退回",
+            "label": "退回"
+          },
+          {
+            "name": "addSign",
+            "enable": true,
+            "title": "加签",
+            "label": "加签"
+          },
+          {
+            "name": "transfer",
+            "enable": true,
+            "title": "转审",
+            "label": "转审"
+          },
+          {
+            "name": "assist",
+            "enable": true,
+            "title": "协办",
+            "label": "协办"
+          },
+          {
+            "name": "save",
+            "enable": true,
+            "title": "暂存",
+            "label": "暂存"
+          }
+        ],
+        "routerType": "all"
+      },
+      "id": "897beb94-0438-4ce3-91d3-aabcb77ea768",
+      "types": "subflow",
+      "title": "子流程",
+      "attr": {
+        "parent": "group1",
+        "position": {
+          "x": 869.9999999999998,
+          "y": 45
+        },
+        "size": {
+          "width": 200,
+          "height": 90
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "泳道2",
+        "formType": "dynamic",
+        "opts": [
+          {
+            "name": "agree",
+            "enable": true,
+            "title": "同意",
+            "label": "同意"
+          },
+          {
+            "name": "reject",
+            "enable": true,
+            "title": "拒绝",
+            "label": "拒绝"
+          },
+          {
+            "name": "back",
+            "enable": true,
+            "title": "退回",
+            "label": "退回"
+          },
+          {
+            "name": "addSign",
+            "enable": true,
+            "title": "加签",
+            "label": "加签"
+          },
+          {
+            "name": "transfer",
+            "enable": true,
+            "title": "转审",
+            "label": "转审"
+          },
+          {
+            "name": "assist",
+            "enable": true,
+            "title": "协办",
+            "label": "协办"
+          },
+          {
+            "name": "save",
+            "enable": true,
+            "title": "暂存",
+            "label": "暂存"
+          }
+        ],
+        "routerType": "all",
+        "layout": "horizontal"
+      },
+      "id": "de23ce2b-164b-4fcd-9f6f-977099232a51",
+      "types": "group",
+      "title": "泳道2",
+      "attr": {
+        "position": {
+          "x": 30,
+          "y": 360.00000000000284
+        },
+        "size": {
+          "width": 1140,
+          "height": 310
         }
       }
     },
@@ -120,9 +252,76 @@
       "types": "trigger",
       "title": "触发节点",
       "attr": {
+        "parent": "de23ce2b-164b-4fcd-9f6f-977099232a51",
         "position": {
-          "x": 320,
-          "y": 300
+          "x": 215.99999999999977,
+          "y": 470.00000000000284
+        },
+        "size": {
+          "width": 200,
+          "height": 90
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "自定义节点",
+        "info": "发起人",
+        "formType": "dynamic",
+        "opts": [
+          {
+            "name": "agree",
+            "enable": true,
+            "title": "同意",
+            "label": "同意"
+          },
+          {
+            "name": "reject",
+            "enable": true,
+            "title": "拒绝",
+            "label": "拒绝"
+          },
+          {
+            "name": "back",
+            "enable": true,
+            "title": "退回",
+            "label": "退回"
+          },
+          {
+            "name": "addSign",
+            "enable": true,
+            "title": "加签",
+            "label": "加签"
+          },
+          {
+            "name": "transfer",
+            "enable": true,
+            "title": "转审",
+            "label": "转审"
+          },
+          {
+            "name": "assist",
+            "enable": true,
+            "title": "协办",
+            "label": "协办"
+          },
+          {
+            "name": "save",
+            "enable": true,
+            "title": "暂存",
+            "label": "暂存"
+          }
+        ],
+        "routerType": "all"
+      },
+      "id": "a500f970-ee90-4ea0-b955-000b24b77675",
+      "types": "custom",
+      "title": "自定义节点",
+      "attr": {
+        "parent": "de23ce2b-164b-4fcd-9f6f-977099232a51",
+        "position": {
+          "x": 500,
+          "y": 365
         },
         "size": {
           "width": 200,
@@ -185,9 +384,10 @@
       "types": "service",
       "title": "服务节点",
       "attr": {
+        "parent": "de23ce2b-164b-4fcd-9f6f-977099232a51",
         "position": {
-          "x": 720,
-          "y": 400
+          "x": 500,
+          "y": 470.00000000000284
         },
         "size": {
           "width": 200,
@@ -254,9 +454,10 @@
       "types": "custom",
       "title": "自定义节点",
       "attr": {
+        "parent": "de23ce2b-164b-4fcd-9f6f-977099232a51",
         "position": {
-          "x": 1120,
-          "y": 400
+          "x": 846.0000000000014,
+          "y": 470.00000000000284
         },
         "size": {
           "width": 200,
@@ -274,8 +475,8 @@
       "attr": {
         "parent": "group1",
         "position": {
-          "x": 100,
-          "y": 200
+          "x": 89.99999999999977,
+          "y": 75
         },
         "size": {
           "width": 80,
@@ -292,8 +493,8 @@
       "title": "结束",
       "attr": {
         "position": {
-          "x": 210,
-          "y": 100
+          "x": 1330,
+          "y": 290
         },
         "size": {
           "width": 80,
@@ -311,9 +512,10 @@
       "types": "task",
       "title": "审批节点",
       "attr": {
+        "parent": "group1",
         "position": {
-          "x": 320,
-          "y": 100
+          "x": 215.99999999999977,
+          "y": 45
         },
         "size": {
           "width": 200,
@@ -331,48 +533,10 @@
       "types": "service",
       "title": "服务节点",
       "attr": {
+        "parent": "group1",
         "position": {
-          "x": 530,
-          "y": 100
-        },
-        "size": {
-          "width": 200,
-          "height": 90
-        }
-      }
-    },
-    {
-      "data": {
-        "title": "子流程",
-        "info": "流程名称",
-        "status": "error"
-      },
-      "id": "897beb94-0438-4ce3-91d3-aabcb77ea768",
-      "types": "subflow",
-      "title": "子流程",
-      "attr": {
-        "position": {
-          "x": 740,
-          "y": 100
-        },
-        "size": {
-          "width": 200,
-          "height": 90
-        }
-      }
-    },
-    {
-      "data": {
-        "title": "自定义节点",
-        "info": "发起人"
-      },
-      "id": "a500f970-ee90-4ea0-b955-000b24b77675",
-      "types": "custom",
-      "title": "自定义节点",
-      "attr": {
-        "position": {
-          "x": 720,
-          "y": 300
+          "x": 539.9999999999998,
+          "y": 160
         },
         "size": {
           "width": 200,
@@ -389,9 +553,10 @@
       "types": "subflow",
       "title": "子流程节点",
       "attr": {
+        "parent": "de23ce2b-164b-4fcd-9f6f-977099232a51",
         "position": {
-          "x": 720,
-          "y": 500
+          "x": 500,
+          "y": 570.0000000000028
         },
         "size": {
           "width": 200,
@@ -403,6 +568,7 @@
   "routes": [
     {
       "id": "0ce27641-90e6-43f6-bd15-3778d94b4128",
+      "parent": "de23ce2b-164b-4fcd-9f6f-977099232a51",
       "attr": {
         "source": {
           "cell": "501cf496-999e-4439-97a8-19e4c2f45fee",
@@ -416,6 +582,7 @@
     },
     {
       "id": "a9939d83-efdf-4a18-88c2-b7f54d00d924",
+      "parent": "de23ce2b-164b-4fcd-9f6f-977099232a51",
       "attr": {
         "source": {
           "cell": "501cf496-999e-4439-97a8-19e4c2f45fee",
@@ -429,6 +596,7 @@
     },
     {
       "id": "839736b2-96f0-400f-ab9e-ccdb7b0ebf28",
+      "parent": "de23ce2b-164b-4fcd-9f6f-977099232a51",
       "attr": {
         "source": {
           "cell": "501cf496-999e-4439-97a8-19e4c2f45fee",
@@ -442,6 +610,7 @@
     },
     {
       "id": "385bd533-e364-400b-ba96-760098dcfd6f",
+      "parent": "de23ce2b-164b-4fcd-9f6f-977099232a51",
       "attr": {
         "source": {
           "cell": "a72e9dd5-b908-4566-8437-e65bd5e67cce",
@@ -458,6 +627,7 @@
       "data": {
         "status": "running"
       },
+      "parent": "group1",
       "attr": {
         "source": {
           "cell": "start",
@@ -466,6 +636,73 @@
         "target": {
           "cell": "task",
           "port": "left"
+        }
+      }
+    },
+    {
+      "id": "7c84cf5f-d32a-448a-91d3-809325221172",
+      "parent": "group1",
+      "attr": {
+        "source": {
+          "cell": "task",
+          "port": "right"
+        },
+        "target": {
+          "cell": "935214fe-d8ec-4ca2-b368-cfc9bf685e9c",
+          "port": "left"
+        }
+      }
+    },
+    {
+      "id": "41140dfc-818e-47de-93ec-28419be217d6",
+      "parent": "group1",
+      "attr": {
+        "source": {
+          "cell": "935214fe-d8ec-4ca2-b368-cfc9bf685e9c",
+          "port": "right"
+        },
+        "target": {
+          "cell": "897beb94-0438-4ce3-91d3-aabcb77ea768",
+          "port": "left"
+        }
+      }
+    },
+    {
+      "id": "63c021aa-fda9-4334-a1e9-634f1b28cd3d",
+      "attr": {
+        "source": {
+          "cell": "897beb94-0438-4ce3-91d3-aabcb77ea768",
+          "port": "right"
+        },
+        "target": {
+          "cell": "9bb9933c-391e-400e-abc2-1e4bd9a39cd4",
+          "port": "left"
+        }
+      }
+    },
+    {
+      "id": "3eed9a47-cbee-4b56-b6ee-100d0cc0a942",
+      "attr": {
+        "source": {
+          "cell": "8819c447-e5d4-431d-a383-9026d20b8f3e",
+          "port": "right"
+        },
+        "target": {
+          "cell": "9bb9933c-391e-400e-abc2-1e4bd9a39cd4",
+          "port": "left"
+        }
+      }
+    },
+    {
+      "id": "99412d1f-c7b6-4b1a-ab7f-94ed4af92ad6",
+      "attr": {
+        "source": {
+          "cell": "935214fe-d8ec-4ca2-b368-cfc9bf685e9c",
+          "port": "bottom"
+        },
+        "target": {
+          "cell": "501cf496-999e-4439-97a8-19e4c2f45fee",
+          "port": "top"
         }
       }
     }
