@@ -503,7 +503,7 @@ const nodeFormDef = ref({
         title: '操作设置',
         name: 'opts',
         widget: 'unione-form-item',
-        control: 'unione-page-btn-setting',
+        control: 'unione-btn-manage',
         value: [{
           name: 'agree',
           enable: true,
@@ -544,16 +544,160 @@ const nodeFormDef = ref({
           preset: ['save', 'back', 'addSign', 'transfer', 'assist', 'agree', 'reject'],
           uncheckable: [],
         }
+      }, {
+        title: '分流规则',
+        name: 'routerType',
+        widget: 'unione-form-item',
+        control: 'unione-radio-box',
+        value: 'all',
+        props: {
+          layout: 'vertical',
+          options: [{
+            label: '根据条件多分支流转(包容网关)',
+            value: 'multi'
+          }, {
+            label: '根据条件单分支流转(排他网关)',
+            value: 'single'
+          }, {
+            label: '所有分支都流转(并行网关)',
+            value: 'all'
+          }, {
+            label: '由用户选择一条分支流转(选择网关)',
+            value: 'user'
+          }]
+        }
+      }, {
+        title: '节点参数',
+        name: 'nodeParams',
+        widget: 'unione-form-item',
+        props: {
+          placeholder: '请输入节点参数'
+        }
+      }, {
+        title: '参数设置',
+        name: 'paramSettings',
+        widget: 'unione-form-item',
+        props: {
+          placeholder: '请输入参数设置'
+        }
       }]
     }, {
       title: '事件设置',
-      widgets: []
+      widgets: [{
+        title: '同意事件',
+        name: 'event.agree',
+        widget: 'unione-form-item',
+        control: 'unione-switch-box',
+        props: {
+          checkedChildren: '开启',
+          unCheckedChildren: '关闭'
+        }
+      }, {
+        title: '拒绝事件',
+        name: 'event.reject',
+        widget: 'unione-form-item',
+        control: 'unione-switch-box',
+        props: {
+          checkedChildren: '开启',
+          unCheckedChildren: '关闭'
+        }
+      }, {
+        title: '退回事件',
+        name: 'event.back',
+        widget: 'unione-form-item',
+        control: 'unione-switch-box',
+        props: {
+          checkedChildren: '开启',
+          unCheckedChildren: '关闭'
+        }
+      }, {
+        title: '撤回事件',
+        name: 'event.withdraw',
+        widget: 'unione-form-item',
+        control: 'unione-switch-box',
+        props: {
+          checkedChildren: '开启',
+          unCheckedChildren: '关闭'
+        }
+      }]
     }, {
       title: '流程通知',
-      widgets: []
+      widgets: [{
+        title: '提醒',
+        name: 'notify.remind',
+        widget: 'unione-form-item',
+        control: 'unione-switch-box',
+        props: {
+          checkedChildren: '开启',
+          unCheckedChildren: '关闭'
+        }
+      }, {
+        title: '同意',
+        name: 'notify.agree',
+        widget: 'unione-form-item',
+        control: 'unione-switch-box',
+        props: {
+          checkedChildren: '开启',
+          unCheckedChildren: '关闭'
+        }
+      }, {
+        title: '拒绝',
+        name: 'notify.reject',
+        widget: 'unione-form-item',
+        control: 'unione-switch-box',
+        props: {
+          checkedChildren: '开启',
+          unCheckedChildren: '关闭'
+        }
+      }, {
+        title: '退回',
+        name: 'notify.back',
+        widget: 'unione-form-item',
+        control: 'unione-switch-box',
+        props: {
+          checkedChildren: '开启',
+          unCheckedChildren: '关闭'
+        }
+      }, {
+        title: '抄送',
+        name: 'notify.copy',
+        widget: 'unione-form-item',
+        control: 'unione-switch-box',
+        props: {
+          checkedChildren: '开启',
+          unCheckedChildren: '关闭'
+        }
+      }, {
+        title: '超时',
+        name: 'notify.timeout',
+        widget: 'unione-form-item',
+        control: 'unione-switch-box',
+        props: {
+          checkedChildren: '开启',
+          unCheckedChildren: '关闭'
+        }
+      },]
     }, {
       title: '超时设置',
-      widgets: []
+      widgets: [{
+        title: '限时设置',
+        name: 'timeout.limit',
+        widget: 'unione-form-item',
+        control: 'unione-switch-box',
+        props: {
+          checkedChildren: '开启',
+          unCheckedChildren: '关闭'
+        }
+      }, {
+        title: '超时设置',
+        name: 'timeout.setting',
+        widget: 'unione-form-item',
+        control: 'unione-switch-box',
+        props: {
+          checkedChildren: '开启',
+          unCheckedChildren: '关闭'
+        }
+      }]
     }]
   }],
   setting: {
