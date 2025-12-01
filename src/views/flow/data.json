@@ -1,0 +1,479 @@
+{
+  "nodes": [
+    {
+      "data": {
+        "title": "泳道1",
+        "layout": "horizontal",
+        "formType": "dynamic",
+        "opts": [
+          {
+            "name": "agree",
+            "enable": true,
+            "title": "同意",
+            "label": "同意"
+          },
+          {
+            "name": "reject",
+            "enable": true,
+            "title": "拒绝",
+            "label": "拒绝"
+          },
+          {
+            "name": "back",
+            "enable": true,
+            "title": "退回",
+            "label": "退回"
+          },
+          {
+            "name": "addSign",
+            "enable": true,
+            "title": "加签",
+            "label": "加签"
+          },
+          {
+            "name": "transfer",
+            "enable": true,
+            "title": "转审",
+            "label": "转审"
+          },
+          {
+            "name": "assist",
+            "enable": true,
+            "title": "协办",
+            "label": "协办"
+          },
+          {
+            "name": "save",
+            "enable": true,
+            "title": "暂存",
+            "label": "暂存"
+          }
+        ],
+        "routerType": "all"
+      },
+      "id": "group1",
+      "types": "group",
+      "title": "泳道1",
+      "attr": {
+        "position": {
+          "x": 10,
+          "y": 70
+        },
+        "size": {
+          "width": 500,
+          "height": 240
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "触发节点",
+        "info": "触发类型",
+        "formType": "dynamic",
+        "opts": [
+          {
+            "name": "agree",
+            "enable": true,
+            "title": "同意",
+            "label": "同意"
+          },
+          {
+            "name": "reject",
+            "enable": true,
+            "title": "拒绝",
+            "label": "拒绝"
+          },
+          {
+            "name": "back",
+            "enable": true,
+            "title": "退回",
+            "label": "退回"
+          },
+          {
+            "name": "addSign",
+            "enable": true,
+            "title": "加签",
+            "label": "加签"
+          },
+          {
+            "name": "transfer",
+            "enable": true,
+            "title": "转审",
+            "label": "转审"
+          },
+          {
+            "name": "assist",
+            "enable": true,
+            "title": "协办",
+            "label": "协办"
+          },
+          {
+            "name": "save",
+            "enable": true,
+            "title": "暂存",
+            "label": "暂存"
+          }
+        ],
+        "routerType": "all"
+      },
+      "id": "501cf496-999e-4439-97a8-19e4c2f45fee",
+      "types": "trigger",
+      "title": "触发节点",
+      "attr": {
+        "position": {
+          "x": 320,
+          "y": 300
+        },
+        "size": {
+          "width": 200,
+          "height": 90
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "服务节点",
+        "info": "服务类型",
+        "formType": "dynamic",
+        "opts": [
+          {
+            "name": "agree",
+            "enable": true,
+            "title": "同意",
+            "label": "同意"
+          },
+          {
+            "name": "reject",
+            "enable": true,
+            "title": "拒绝",
+            "label": "拒绝"
+          },
+          {
+            "name": "back",
+            "enable": true,
+            "title": "退回",
+            "label": "退回"
+          },
+          {
+            "name": "addSign",
+            "enable": true,
+            "title": "加签",
+            "label": "加签"
+          },
+          {
+            "name": "transfer",
+            "enable": true,
+            "title": "转审",
+            "label": "转审"
+          },
+          {
+            "name": "assist",
+            "enable": true,
+            "title": "协办",
+            "label": "协办"
+          },
+          {
+            "name": "save",
+            "enable": true,
+            "title": "暂存",
+            "label": "暂存"
+          }
+        ],
+        "routerType": "all"
+      },
+      "id": "a72e9dd5-b908-4566-8437-e65bd5e67cce",
+      "types": "service",
+      "title": "服务节点",
+      "attr": {
+        "position": {
+          "x": 720,
+          "y": 400
+        },
+        "size": {
+          "width": 200,
+          "height": 90
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "自定义节点",
+        "info": "发起人",
+        "formType": "custom",
+        "opts": [
+          {
+            "name": "agree",
+            "enable": true,
+            "title": "同意",
+            "label": "同意"
+          },
+          {
+            "name": "reject",
+            "enable": true,
+            "title": "拒绝",
+            "label": "拒绝"
+          },
+          {
+            "name": "back",
+            "enable": true,
+            "title": "退回",
+            "label": "退回"
+          },
+          {
+            "name": "addSign",
+            "enable": true,
+            "title": "加签",
+            "label": "加签"
+          },
+          {
+            "name": "transfer",
+            "enable": true,
+            "title": "转审",
+            "label": "转审"
+          },
+          {
+            "name": "assist",
+            "enable": true,
+            "title": "协办",
+            "label": "协办"
+          },
+          {
+            "name": "save",
+            "enable": true,
+            "title": "暂存",
+            "label": "暂存"
+          }
+        ],
+        "routerType": "all",
+        "approveAuto": "1",
+        "approveType": "one",
+        "approveHandler": "specify",
+        "formUrl": "2222222"
+      },
+      "id": "8819c447-e5d4-431d-a383-9026d20b8f3e",
+      "types": "custom",
+      "title": "自定义节点",
+      "attr": {
+        "position": {
+          "x": 1120,
+          "y": 400
+        },
+        "size": {
+          "width": 200,
+          "height": 90
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "开始"
+      },
+      "id": "start",
+      "types": "start",
+      "title": "开始",
+      "attr": {
+        "parent": "group1",
+        "position": {
+          "x": 100,
+          "y": 200
+        },
+        "size": {
+          "width": 80,
+          "height": 30
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "结束"
+      },
+      "id": "9bb9933c-391e-400e-abc2-1e4bd9a39cd4",
+      "types": "end",
+      "title": "结束",
+      "attr": {
+        "position": {
+          "x": 210,
+          "y": 100
+        },
+        "size": {
+          "width": 80,
+          "height": 30
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "审批节点",
+        "info": "发起人",
+        "status": "running"
+      },
+      "id": "task",
+      "types": "task",
+      "title": "审批节点",
+      "attr": {
+        "position": {
+          "x": 320,
+          "y": 100
+        },
+        "size": {
+          "width": 200,
+          "height": 90
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "服务节点",
+        "info": "服务类型",
+        "status": "complete"
+      },
+      "id": "935214fe-d8ec-4ca2-b368-cfc9bf685e9c",
+      "types": "service",
+      "title": "服务节点",
+      "attr": {
+        "position": {
+          "x": 530,
+          "y": 100
+        },
+        "size": {
+          "width": 200,
+          "height": 90
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "子流程",
+        "info": "流程名称",
+        "status": "error"
+      },
+      "id": "897beb94-0438-4ce3-91d3-aabcb77ea768",
+      "types": "subflow",
+      "title": "子流程",
+      "attr": {
+        "position": {
+          "x": 740,
+          "y": 100
+        },
+        "size": {
+          "width": 200,
+          "height": 90
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "自定义节点",
+        "info": "发起人"
+      },
+      "id": "a500f970-ee90-4ea0-b955-000b24b77675",
+      "types": "custom",
+      "title": "自定义节点",
+      "attr": {
+        "position": {
+          "x": 720,
+          "y": 300
+        },
+        "size": {
+          "width": 200,
+          "height": 90
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "子流程节点",
+        "info": "流程名称"
+      },
+      "id": "4f0dad61-ee92-4e64-ab73-61b10de51c65",
+      "types": "subflow",
+      "title": "子流程节点",
+      "attr": {
+        "position": {
+          "x": 720,
+          "y": 500
+        },
+        "size": {
+          "width": 200,
+          "height": 90
+        }
+      }
+    }
+  ],
+  "routes": [
+    {
+      "id": "0ce27641-90e6-43f6-bd15-3778d94b4128",
+      "attr": {
+        "source": {
+          "cell": "501cf496-999e-4439-97a8-19e4c2f45fee",
+          "port": "right"
+        },
+        "target": {
+          "cell": "a500f970-ee90-4ea0-b955-000b24b77675",
+          "port": "left"
+        }
+      }
+    },
+    {
+      "id": "a9939d83-efdf-4a18-88c2-b7f54d00d924",
+      "attr": {
+        "source": {
+          "cell": "501cf496-999e-4439-97a8-19e4c2f45fee",
+          "port": "right"
+        },
+        "target": {
+          "cell": "a72e9dd5-b908-4566-8437-e65bd5e67cce",
+          "port": "left"
+        }
+      }
+    },
+    {
+      "id": "839736b2-96f0-400f-ab9e-ccdb7b0ebf28",
+      "attr": {
+        "source": {
+          "cell": "501cf496-999e-4439-97a8-19e4c2f45fee",
+          "port": "right"
+        },
+        "target": {
+          "cell": "4f0dad61-ee92-4e64-ab73-61b10de51c65",
+          "port": "left"
+        }
+      }
+    },
+    {
+      "id": "385bd533-e364-400b-ba96-760098dcfd6f",
+      "attr": {
+        "source": {
+          "cell": "a72e9dd5-b908-4566-8437-e65bd5e67cce",
+          "port": "right"
+        },
+        "target": {
+          "cell": "8819c447-e5d4-431d-a383-9026d20b8f3e",
+          "port": "left"
+        }
+      }
+    },
+    {
+      "id": "8bfaf02b-e927-4d2b-a494-3b66d1609c9b",
+      "data": {
+        "status": "running"
+      },
+      "attr": {
+        "source": {
+          "cell": "start",
+          "port": "right"
+        },
+        "target": {
+          "cell": "task",
+          "port": "left"
+        }
+      }
+    }
+  ],
+  "setting": {
+    "title": "{发起用户名}的{流程名称}",
+    "archiveEnable": "0",
+    "autoApprove": "0",
+    "options": "comment,receipt,transfer,reminder"
+  }
+}

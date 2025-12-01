@@ -21,6 +21,7 @@ import { Graph } from '@antv/x6'
 import { UFEditor, registerNode, registerOpts } from 'unione-flow-vue'
 import Custome from './node.vue'
 import type { UFDefine, UFToolItem } from 'unione-flow-vue/dist/typing'
+import flowJsonData from './data.json'
 
 defineOptions({
   name: 'DemoIndex',
@@ -63,114 +64,7 @@ const toolbar = ref<any>([
 ])
 
 const ufEditor = ref()
-const ufmValue = ref<UFDefine>({
-  setting: {},
-  nodes: [{
-    id: 'group1',
-    types: 'group',
-    attr: {
-      position: {
-        x: 10,
-        y: 70,
-      },
-      size: {
-        width: 240,
-        height: 500,
-      }
-    },
-    data: {
-      title: "泳道1"
-    }
-  }, {
-    id: 'start',
-    types: 'start',
-    attr: {
-      parent: 'group1',
-      position: {
-        x: 100,
-        y: 200,
-      },
-    },
-    data: {
-      title: '开始',
-    }
-  }, {
-    types: 'end',
-    attr: {
-      position: {
-        x: 210,
-        y: 100,
-      },
-    },
-    data: {
-      title: '结束',
-    }
-  }, {
-    id: 'task',
-    types: 'task',
-    attr: {
-      position: {
-        x: 320,
-        y: 100,
-      },
-    },
-    data: {
-      title: '审批节点',
-      status: 'running',
-    }
-  }, {
-    types: 'service',
-    attr: {
-      position: {
-        x: 530,
-        y: 100,
-      },
-    },
-    data: {
-      title: '服务节点',
-      status: 'complete',
-    }
-  }, {
-    types: 'subflow',
-    attr: {
-      position: {
-        x: 740,
-        y: 100,
-      },
-    },
-    data: {
-      title: '子流程',
-      status: 'error',
-    }
-  }, {
-    types: 'trigger',
-    attr: {
-      position: {
-        x: 950,
-        y: 100,
-      },
-    },
-    data: {
-      title: '触发节点',
-    }
-  }],
-  routes: [{
-    attr: {
-      source: {
-        cell: 'start',
-        port: 'right',
-      },
-      target: {
-        cell: 'task',
-        port: 'left',
-      },
-    },
-    data: {
-      status: 'running',//running,complete,error
-    },
-  }],
-})
-
+const ufmValue = ref<UFDefine>(flowJsonData)
 
 const flowFormRef = ref<any>(null)
 const flowFormDef = ref({
@@ -314,6 +208,28 @@ const nodeFormDef = ref({
     widgets: [{
       title: '基本信息',
       widgets: [{
+        title: '布局方式',
+        name: 'layout',
+        widget: 'unione-form-item',
+        control: 'unione-radio-box',
+        props: {
+          options: [
+            {
+              label: '垂直布局',
+              value: 'vertical'
+            },
+            {
+              label: '水平布局',
+              value: 'horizontal'
+            }
+          ]
+        },
+        event: {
+          visible: (val: any, formValue: any) => {
+            return activeObj.value?.shape === 'group'
+          }
+        }
+      }, {
         name: 'formType',
         title: '表单类型',
         widget: 'unione-form-item',
@@ -725,15 +641,25 @@ const edgeFormDef = ref({
   }
 })
 
-function handleActiveChange(activeObj: any) {
-  if (activeObj?.edge) {
+const activeObj = ref<any>(null)
+function handleActiveChange(active: any) {
+  if (active?.edge) {
+    activeObj.value = active.edge
     nextTick(() => {
-      edgeFormRef.value.setValue(activeObj.edge.data)
+      edgeFormRef.value.setValue(active.edge.data)
     })
   }
-  if (activeObj?.node) {
+  if (active?.node) {
+    activeObj.value = active.node
     nextTick(() => {
-      nodeFormRef.value.setValue(activeObj.node.data)
+      nodeFormRef.value.setValue(active.node.data)
+    })
+  }
+  if (!active) {
+    // 流程设置
+    activeObj.value = null
+    nextTick(() => {
+      flowFormRef.value.setValue(ufmValue.value.setting)
     })
   }
 }
@@ -741,10 +667,6 @@ function handleActiveChange(activeObj: any) {
 
 
 onMounted(() => {
-
-  // 流程设置
-  flowFormRef.value.setValue(ufmValue.value.setting)
-
 
 
 })
