@@ -37,7 +37,7 @@
           </div>
         </a-layout-header>
         <a-layout-content class="unione-layout-content">
-          <unione-breadcrumb />
+          <!-- <unione-breadcrumb /> -->
           <iframe class="unione-iframe-content" v-if="iframeUrl" :src="iframeUrl"></iframe>
           <component class="unione-page-content" v-else-if="$route.meta.isIframe != 1 && viewComponent"
             :is="viewComponent" />
