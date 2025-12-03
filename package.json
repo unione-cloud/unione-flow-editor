@@ -57,7 +57,7 @@
     "typescript": "~5.4.0",
     "unione-base-vue": "^0.1.7",
     "unione-form-vue": "^0.1.9",
-    "unione-flow-vue": "^0.0.1",
+    "unione-flow-vue": "^0.0.2",
     "uuid": "^10.0.0",
     "vite": "^5.2.8",
     "vite-plugin-vue-devtools": "^7.0.25",
