@@ -51,7 +51,7 @@
         ],
         "routerType": "all"
       },
-      "id": "group1",
+      "sn": "group1",
       "types": "group",
       "title": "泳道1",
       "attr": {
@@ -117,7 +117,7 @@
         ],
         "routerType": "all"
       },
-      "id": "897beb94-0438-4ce3-91d3-aabcb77ea768",
+      "sn": "897beb94-0438-4ce3-91d3-aabcb77ea768",
       "types": "subflow",
       "title": "子流程",
       "attr": {
@@ -183,7 +183,7 @@
         "routerType": "all",
         "layout": "horizontal"
       },
-      "id": "de23ce2b-164b-4fcd-9f6f-977099232a51",
+      "sn": "de23ce2b-164b-4fcd-9f6f-977099232a51",
       "types": "group",
       "title": "泳道2",
       "attr": {
@@ -248,7 +248,7 @@
         ],
         "routerType": "all"
       },
-      "id": "501cf496-999e-4439-97a8-19e4c2f45fee",
+      "sn": "501cf496-999e-4439-97a8-19e4c2f45fee",
       "types": "trigger",
       "title": "触发节点",
       "attr": {
@@ -314,7 +314,7 @@
         ],
         "routerType": "all"
       },
-      "id": "a500f970-ee90-4ea0-b955-000b24b77675",
+      "sn": "a500f970-ee90-4ea0-b955-000b24b77675",
       "types": "custom",
       "title": "自定义节点",
       "attr": {
@@ -380,7 +380,7 @@
         ],
         "routerType": "all"
       },
-      "id": "a72e9dd5-b908-4566-8437-e65bd5e67cce",
+      "sn": "a72e9dd5-b908-4566-8437-e65bd5e67cce",
       "types": "service",
       "title": "服务节点",
       "attr": {
@@ -450,7 +450,7 @@
         "approveHandler": "specify",
         "formUrl": "2222222"
       },
-      "id": "8819c447-e5d4-431d-a383-9026d20b8f3e",
+      "sn": "8819c447-e5d4-431d-a383-9026d20b8f3e",
       "types": "custom",
       "title": "自定义节点",
       "attr": {
@@ -469,7 +469,7 @@
       "data": {
         "title": "开始"
       },
-      "id": "start",
+      "sn": "start",
       "types": "start",
       "title": "开始",
       "attr": {
@@ -488,7 +488,7 @@
       "data": {
         "title": "结束"
       },
-      "id": "9bb9933c-391e-400e-abc2-1e4bd9a39cd4",
+      "sn": "9bb9933c-391e-400e-abc2-1e4bd9a39cd4",
       "types": "end",
       "title": "结束",
       "attr": {
@@ -508,7 +508,7 @@
         "info": "发起人",
         "status": "running"
       },
-      "id": "task",
+      "sn": "task",
       "types": "task",
       "title": "审批节点",
       "attr": {
@@ -529,7 +529,7 @@
         "info": "服务类型",
         "status": "complete"
       },
-      "id": "935214fe-d8ec-4ca2-b368-cfc9bf685e9c",
+      "sn": "935214fe-d8ec-4ca2-b368-cfc9bf685e9c",
       "types": "service",
       "title": "服务节点",
       "attr": {
@@ -549,7 +549,7 @@
         "title": "子流程节点",
         "info": "流程名称"
       },
-      "id": "4f0dad61-ee92-4e64-ab73-61b10de51c65",
+      "sn": "4f0dad61-ee92-4e64-ab73-61b10de51c65",
       "types": "subflow",
       "title": "子流程节点",
       "attr": {
@@ -567,7 +567,7 @@
   ],
   "routes": [
     {
-      "id": "0ce27641-90e6-43f6-bd15-3778d94b4128",
+      "sn": "0ce27641-90e6-43f6-bd15-3778d94b4128",
       "parent": "de23ce2b-164b-4fcd-9f6f-977099232a51",
       "attr": {
         "source": {
@@ -581,7 +581,7 @@
       }
     },
     {
-      "id": "a9939d83-efdf-4a18-88c2-b7f54d00d924",
+      "sn": "a9939d83-efdf-4a18-88c2-b7f54d00d924",
       "parent": "de23ce2b-164b-4fcd-9f6f-977099232a51",
       "attr": {
         "source": {
@@ -595,7 +595,7 @@
       }
     },
     {
-      "id": "839736b2-96f0-400f-ab9e-ccdb7b0ebf28",
+      "sn": "839736b2-96f0-400f-ab9e-ccdb7b0ebf28",
       "parent": "de23ce2b-164b-4fcd-9f6f-977099232a51",
       "attr": {
         "source": {
@@ -609,7 +609,7 @@
       }
     },
     {
-      "id": "385bd533-e364-400b-ba96-760098dcfd6f",
+      "sn": "385bd533-e364-400b-ba96-760098dcfd6f",
       "parent": "de23ce2b-164b-4fcd-9f6f-977099232a51",
       "attr": {
         "source": {
@@ -623,7 +623,7 @@
       }
     },
     {
-      "id": "8bfaf02b-e927-4d2b-a494-3b66d1609c9b",
+      "sn": "8bfaf02b-e927-4d2b-a494-3b66d1609c9b",
       "data": {
         "status": "running"
       },
@@ -640,7 +640,7 @@
       }
     },
     {
-      "id": "7c84cf5f-d32a-448a-91d3-809325221172",
+      "sn": "7c84cf5f-d32a-448a-91d3-809325221172",
       "parent": "group1",
       "attr": {
         "source": {
@@ -654,7 +654,7 @@
       }
     },
     {
-      "id": "41140dfc-818e-47de-93ec-28419be217d6",
+      "sn": "41140dfc-818e-47de-93ec-28419be217d6",
       "parent": "group1",
       "attr": {
         "source": {
@@ -668,7 +668,7 @@
       }
     },
     {
-      "id": "63c021aa-fda9-4334-a1e9-634f1b28cd3d",
+      "sn": "63c021aa-fda9-4334-a1e9-634f1b28cd3d",
       "attr": {
         "source": {
           "cell": "897beb94-0438-4ce3-91d3-aabcb77ea768",
@@ -681,7 +681,7 @@
       }
     },
     {
-      "id": "3eed9a47-cbee-4b56-b6ee-100d0cc0a942",
+      "sn": "3eed9a47-cbee-4b56-b6ee-100d0cc0a942",
       "attr": {
         "source": {
           "cell": "8819c447-e5d4-431d-a383-9026d20b8f3e",
@@ -694,7 +694,7 @@
       }
     },
     {
-      "id": "99412d1f-c7b6-4b1a-ab7f-94ed4af92ad6",
+      "sn": "99412d1f-c7b6-4b1a-ab7f-94ed4af92ad6",
       "attr": {
         "source": {
           "cell": "935214fe-d8ec-4ca2-b368-cfc9bf685e9c",
