@@ -1,17 +1,14 @@
 <template>
   <div class="unione-flow-editor">
-
     <UFEditor ref="ufEditor" :value="ufmValue" :toolbar="toolbar" model="edit"></UFEditor>
-
   </div>
 </template>
 <script setup lang="ts">
-import { nextTick, onMounted, ref } from 'vue'
-import { Graph } from '@antv/x6'
 import { UFEditor, registerNode, registerOpts } from 'unione-flow-vue'
-import Custome from './node.vue'
-import type { UFDefine, UFToolItem } from 'unione-flow-vue/dist/typing'
+import type { UFDefine } from 'unione-flow-vue/dist/typing'
+import { onMounted, ref } from 'vue'
 import flowJsonData from './data.json'
+import Custome from './node.vue'
 
 defineOptions({
   name: 'DemoIndex',
@@ -57,6 +54,7 @@ const ufEditor = ref()
 const ufmValue = ref<UFDefine>(flowJsonData)
 
 onMounted(() => {
+
 
 
 })
