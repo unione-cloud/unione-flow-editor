@@ -1,6 +1,6 @@
 <template>
   <div class="unione-flow-editor">
-    <UFEditor ref="ufEditor" :value="ufmValue" :toolbar="toolbar" model="edit"></UFEditor>
+    <UFEditor ref="editorObj" :value="flowChart" :toolbar="toolbar" model="edit"></UFEditor>
   </div>
 </template>
 <script setup lang="ts">
@@ -14,35 +14,114 @@ defineOptions({
   name: 'DemoIndex',
 })
 
+/**
+ * 注册自定义节点
+ */
 registerNode({
-  shape: 'custom',
-  component: Custome,
-  icon: 'AndroidOutlined',
-  width: 200,
-  height: 90,
-  data: {
+  shape: 'custom',                       //节点标识
+  component: Custome,                    //节点组件
+  icon: 'AndroidOutlined',               //节点图标
+  width: 200,                            //节点宽度
+  height: 90,                            //节点高度
+  data: {                                //节点初始化数据
     title: '自定义节点',
-    info: '发起人'
+    body: '发起人'
   },
+  props: {                                // 节点属性架构  基础信息-base，高级设置-advanced，流程通知-notice，超时设置-time
+    // 属性path -> 属性控件定义{} 
+    // 属性path:false 表示隐藏预设属性 ，eg： time:false 隐藏整个超时设置
+    // 属性path:{merge:'override'}        如果属性path已存在，并设置合并方式为 override 表示完全覆盖预设属性，不设置表示合并
+    // 属性path:{parent:'xxx.yyy'}        表示将属性path添加到xxx.yyy属性下面，作为子属性
+    // 属性path:{after:'xxx.yyy'}         表示将属性path添加到xxx.yyy属性后面，作为兄弟属性
+    'base.approve.specify': {
+      title: '指定审批人',                 // 属性标题
+      name: 'approve.specify',            // 指定属性名称，可覆盖预设名称
+      control: 'a-textarea',              // 属性设置控件名称，vue全局注册
+      after: 'base.approve.handlerType',  // 指定当前属性显示位置，在base.approve.handlerType后面显示
+      props: {                            // 属性设置控件属性
+        required: true,
+        help: '通过选定的成员，作为审批人'
+      },
+      event: {
+        /**
+         * 动态显示/隐藏逻辑
+         * @param val       属性值
+         * @param formValue 表单值
+         * @return true-显示，false-隐藏
+         */
+        visible: (val: any, formValue: any) => {
+          // 根据业务逻辑判断是否显示
+          return formValue.approve?.handlerType === 'specify'
+        },
+        /**
+         * 动态设置属性标题
+         * @param val       属性值
+         * @param formValue 表单值
+         * @return 返回性标题
+         */
+        title: (val: any, formValue: any) => {
+          // 根据业务动态显示属性标题
+          return '指定审批人'
+        },
+        /**
+         * 校验属性是否必填
+         * @param val       属性值
+         * @param formValue 表单值
+         * @return true-必填，false-非必填
+         */
+        required: (val: any, formValue: any) => {
+          // 根据业务逻辑判断是否必填
+          return true
+        },
+        /**
+         * 监听属性值变化
+         * @param val       属性值
+         * @param formValue 表单值
+         */
+        change: (val: any, formValue: any) => {
+          // 业务处理逻辑
+        },
+        /**
+         * 校验指定审批人是否为空
+         * @param val       属性值
+         * @param formValue 表单值
+         * @returns 校验异常信息 false表示校验通过
+         */
+        validate: (val: any, formValue: any) => {
+          if (!val) {
+            return '指定审批人不能为空'
+          }
+          // 其他复杂业务逻辑
+          return false
+        }
+      }
+    },
+  }
 })
 
+/**
+ * 注册节点操作
+ */
 registerOpts({
-  name: 'custom',
-  title: '自定义节点',
-  icon: 'AndroidOutlined',
-  color: '#1890ff',
-  // click:()=>{
+  name: 'custom',                          //操作名称，和节点标识保持一致
+  title: '自定义节点',                      //操作标题
+  icon: 'AndroidOutlined',                 //操作图标
+  color: '#1890ff',                        //图标颜色
+  // click:()=>{                           //点击事件，默认：添加节点，覆盖后仅触发点击事件
   //   alert(22)
   // }
 })
 
+/**
+ * 注册工具栏
+ */
 const toolbar = ref<any>([
   {
-    widget: 'AndroidOutlined',
-    name: 'custom',
-    title: '自定义节点',
-    location: 'left',
-    props: {
+    widget: 'AndroidOutlined',            //工具栏图标
+    name: 'custom',                       //操作名称，和节点标识保持一致
+    title: '自定义节点',                   //操作标题
+    location: 'left',                     //工具栏位置，left-左侧，right-右侧
+    props: {                              //工具栏图标属性
       style: {
         color: '#1890ff',
       }
@@ -50,9 +129,23 @@ const toolbar = ref<any>([
   }
 ])
 
-const ufEditor = ref()
-const ufmValue = ref<UFDefine>(flowJsonData)
-
+/**
+ * 编辑器对象
+ * 方法介绍：
+ * toJSON:          获取流程图数据
+ * fromJSON:        加载流程图数据
+ * getNodes:        获取所有节点
+ * setActiveNode:   设置当前活动节点
+ * onActiveNode:    监听当前活动节点变化
+ * onActiveRoute:   监听当前活动路由变化
+ * on:              监听事件(event:string,callback)
+ * trigger:         触发事件(event:string,data:any)
+ */
+const editorObj = ref()
+/**
+ * 流程图表数据
+ */
+const flowChart = ref<UFDefine>(flowJsonData)
 onMounted(() => {
 
 
@@ -64,7 +157,5 @@ onMounted(() => {
 .unione-flow-editor {
   height: 100%;
   overflow: hidden;
-
-
 }
 </style>
