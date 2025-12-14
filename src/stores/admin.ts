@@ -360,17 +360,17 @@ export const useAdminStore = defineStore('unione-admin', () => {
 
   function visitEntry(menu: any) {
     console.log('visit entry', menu)
-    axios.admin({
-      url: '/api/common/visit/entry',
-      method: 'post',
-      data: {
-        appId: menu.appId,
-        targetType: 'menu',
-        targetTitle: menu.label,
-        targetId: menu.key,
-        targetUrl: menu.path
-      }
-    })
+    // axios.admin({
+    //   url: '/api/common/visit/entry',
+    //   method: 'post',
+    //   data: {
+    //     appId: menu.appId,
+    //     targetType: 'menu',
+    //     targetTitle: menu.label,
+    //     targetId: menu.key,
+    //     targetUrl: menu.path
+    //   }
+    // })
   }
 
   /**
