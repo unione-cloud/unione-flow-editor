@@ -1,0 +1,283 @@
+{
+  "nodes": [
+    {
+      "data": {
+        "title": "公文发起",
+        "description": "发起一个新的公文审批流程",
+        "formType": "dynamic",
+        "sn": "node-1"
+      },
+      "sn": "node-1",
+      "types": "oa-initiate",
+      "title": "公文发起",
+      "attr": {
+        "position": {
+          "x": 60,
+          "y": 100
+        },
+        "size": {
+          "width": 220,
+          "height": 113
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "部门审批",
+        "approver": "部门经理",
+        "deadline": "3个工作日",
+        "description": "部门经理审批公文内容",
+        "formType": "dynamic",
+        "sn": "node-2"
+      },
+      "sn": "node-2",
+      "types": "oa-department",
+      "title": "部门审批",
+      "attr": {
+        "position": {
+          "x": 350,
+          "y": 100
+        },
+        "size": {
+          "width": 220,
+          "height": 113
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "领导审批",
+        "approver": "部门总监",
+        "deadline": "2个工作日",
+        "description": "部门总监审核公文",
+        "formType": "dynamic",
+        "sn": "node-3"
+      },
+      "sn": "node-3",
+      "types": "oa-leader",
+      "title": "领导审批",
+      "attr": {
+        "position": {
+          "x": 650,
+          "y": 100
+        },
+        "size": {
+          "width": 220,
+          "height": 113
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "总经理审批",
+        "approver": "总经理",
+        "deadline": "5个工作日",
+        "description": "总经理最终审批公文",
+        "formType": "dynamic",
+        "sn": "node-4"
+      },
+      "sn": "node-4",
+      "types": "oa-general-manager",
+      "title": "总经理审批",
+      "attr": {
+        "position": {
+          "x": 990,
+          "y": 100
+        },
+        "size": {
+          "width": 220,
+          "height": 113
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "财务审批",
+        "approver": "财务经理",
+        "deadline": "3个工作日",
+        "description": "财务部门审核费用相关内容",
+        "formType": "dynamic",
+        "sn": "node-5"
+      },
+      "sn": "node-5",
+      "types": "oa-finance",
+      "title": "财务审批",
+      "attr": {
+        "position": {
+          "x": 650,
+          "y": 300
+        },
+        "size": {
+          "width": 220,
+          "height": 113
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "归档",
+        "description": "审批完成后归档公文",
+        "formType": "dynamic",
+        "sn": "node-6"
+      },
+      "sn": "node-6",
+      "types": "oa-archive",
+      "title": "归档",
+      "attr": {
+        "position": {
+          "x": 990,
+          "y": 300
+        },
+        "size": {
+          "width": 220,
+          "height": 113
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "结束",
+        "sn": "d89c29cc-ab3c-4895-9f4e-beaca5a78e73"
+      },
+      "sn": "d89c29cc-ab3c-4895-9f4e-beaca5a78e73",
+      "types": "end",
+      "title": "结束",
+      "attr": {
+        "position": {
+          "x": 1060,
+          "y": 520
+        },
+        "size": {
+          "width": 80,
+          "height": 30
+        }
+      }
+    }
+  ],
+  "routes": [
+    {
+      "data": {
+        "title": "发起 -> 部门审批",
+        "sn": "route-1"
+      },
+      "sn": "route-1",
+      "title": "发起 -> 部门审批",
+      "attr": {
+        "source": {
+          "cell": "node-1",
+          "port": "right"
+        },
+        "target": {
+          "cell": "node-2",
+          "port": "left"
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "部门审批 -> 领导审批",
+        "sn": "route-2"
+      },
+      "sn": "route-2",
+      "title": "部门审批 -> 领导审批",
+      "attr": {
+        "source": {
+          "cell": "node-2",
+          "port": "right"
+        },
+        "target": {
+          "cell": "node-3",
+          "port": "left"
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "领导审批 -> 总经理审批",
+        "sn": "route-3"
+      },
+      "sn": "route-3",
+      "title": "领导审批 -> 总经理审批",
+      "attr": {
+        "source": {
+          "cell": "node-3",
+          "port": "right"
+        },
+        "target": {
+          "cell": "node-4",
+          "port": "left"
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "领导审批 -> 财务审批",
+        "sn": "route-4"
+      },
+      "sn": "route-4",
+      "title": "领导审批 -> 财务审批",
+      "attr": {
+        "source": {
+          "cell": "node-3",
+          "port": "bottom"
+        },
+        "target": {
+          "cell": "node-5",
+          "port": "top"
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "总经理审批 -> 归档",
+        "sn": "route-5"
+      },
+      "sn": "route-5",
+      "title": "总经理审批 -> 归档",
+      "attr": {
+        "source": {
+          "cell": "node-4",
+          "port": "bottom"
+        },
+        "target": {
+          "cell": "node-6",
+          "port": "top"
+        }
+      }
+    },
+    {
+      "data": {
+        "title": "财务审批 -> 归档",
+        "sn": "route-6"
+      },
+      "sn": "route-6",
+      "title": "财务审批 -> 归档",
+      "attr": {
+        "source": {
+          "cell": "node-5",
+          "port": "right"
+        },
+        "target": {
+          "cell": "node-6",
+          "port": "left"
+        }
+      }
+    },
+    {
+      "sn": "b20aa483-961a-475b-86f8-6930b701e857",
+      "attr": {
+        "source": {
+          "cell": "node-6",
+          "port": "bottom"
+        },
+        "target": {
+          "cell": "d89c29cc-ab3c-4895-9f4e-beaca5a78e73",
+          "port": "top"
+        }
+      }
+    }
+  ],
+  "setting": {
+    "title": "{发起用户名}的{流程名称}"
+  }
+}

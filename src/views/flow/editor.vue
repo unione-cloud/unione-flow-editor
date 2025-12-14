@@ -7,8 +7,9 @@
 import { UFEditor, registerNode, registerOpts } from 'unione-flow-vue'
 import type { UFDefine } from 'unione-flow-vue/dist/typing'
 import { onMounted, ref } from 'vue'
-import flowJsonData from './data.json'
-import Custome from './node.vue'
+import flowJsonData from './oa.json'
+import Custome from './node/node.vue'
+import OaApprovalNode from './node/oa.vue'
 
 defineOptions({
   name: 'DemoIndex',
@@ -28,7 +29,7 @@ registerNode({
     body: '发起人'
   },
   props: {                                // 节点属性架构  基础信息-base，高级设置-advanced，流程通知-notice，超时设置-time
-    // 属性path -> 属性控件定义{} 
+    // 属性path -> 属性控件定义{}
     // 属性path:false 表示隐藏预设属性 ，eg： time:false 隐藏整个超时设置
     // 属性path:{merge:'override'}        如果属性path已存在，并设置合并方式为 override 表示完全覆盖预设属性，不设置表示合并
     // 属性path:{parent:'xxx.yyy'}        表示将属性path添加到xxx.yyy属性下面，作为子属性
@@ -99,6 +100,182 @@ registerNode({
   }
 })
 
+// 注册OA审批节点类型
+const oaNodeTypes = [
+  {
+    shape: 'oa-initiate',
+    title: '公文发起',
+    icon: 'FormOutlined',
+    data: {
+      title: '公文发起',
+      description: '发起新的公文审批流程',
+      formType: 'dynamic'
+    }
+  },
+  {
+    shape: 'oa-department',
+    title: '部门审批',
+    icon: 'TeamOutlined',
+    data: {
+      title: '部门审批',
+      approver: '部门经理',
+      deadline: '3个工作日',
+      description: '部门负责人审批',
+      formType: 'dynamic'
+    }
+  },
+  {
+    shape: 'oa-leader',
+    title: '分管领导审批',
+    icon: 'UserOutlined',
+    data: {
+      title: '分管领导审批',
+      approver: '分管领导',
+      deadline: '5个工作日',
+      description: '分管领导审批',
+      formType: 'dynamic'
+    }
+  },
+  {
+    shape: 'oa-general-manager',
+    title: '总经理审批',
+    icon: 'UserOutlined',
+    data: {
+      title: '总经理审批',
+      approver: '总经理',
+      deadline: '7个工作日',
+      description: '总经理审批',
+      formType: 'dynamic'
+    }
+  },
+  {
+    shape: 'oa-finance',
+    title: '财务审批',
+    icon: 'AccountBookOutlined',
+    data: {
+      title: '财务审批',
+      approver: '财务总监',
+      deadline: '3个工作日',
+      description: '财务部门审批',
+      formType: 'dynamic'
+    }
+  },
+  {
+    shape: 'oa-archive',
+    title: '归档',
+    icon: 'FileDoneOutlined',
+    data: {
+      title: '归档',
+      description: '公文归档保存',
+      formType: 'dynamic'
+    }
+  }
+]
+
+// 注册所有OA审批节点
+oaNodeTypes.forEach(type => {
+  registerNode({
+    shape: type.shape,
+    component: OaApprovalNode,
+    icon: type.icon,
+    width: 220,
+    height: 113,
+    data: type.data,
+    props: {
+      // 基础信息
+      'base.approver': {
+        title: '审批人',
+        control: 'a-input',
+        props: {
+          placeholder: '请输入审批人姓名或部门'
+        },
+        event: {
+          visible: (val: any, formValue: any) => {
+            // 公文发起和归档节点不需要审批人
+            return ['oa-initiate', 'oa-archive'].indexOf(formValue.shape) === -1
+          },
+          required: (val: any, formValue: any) => {
+            return ['oa-initiate', 'oa-archive'].indexOf(formValue.shape) === -1
+          }
+        }
+      },
+      'base.deadline': {
+        title: '审批期限',
+        control: 'a-select',
+        props: {
+          options: [
+            { value: '1', label: '1个工作日' },
+            { value: '3', label: '3个工作日' },
+            { value: '5', label: '5个工作日' },
+            { value: '7', label: '7个工作日' },
+            { value: '14', label: '14个工作日' }
+          ]
+        },
+        event: {
+          visible: (val: any, formValue: any) => {
+            // 公文发起和归档节点不需要审批期限
+            return ['oa-initiate', 'oa-archive'].indexOf(formValue.shape) === -1
+          }
+        }
+      },
+      'base.description': {
+        title: '节点描述',
+        control: 'a-textarea',
+        props: {
+          placeholder: '请输入节点描述信息',
+          rows: 3
+        }
+      },
+      // 高级设置
+      'advanced.notify.enable': {
+        title: '启用通知',
+        control: 'a-switch',
+        props: {
+          defaultChecked: true
+        }
+      },
+      'advanced.notify.type': {
+        title: '通知方式',
+        control: 'a-checkbox-group',
+        props: {
+          options: [
+            { label: '邮件', value: 'email' },
+            { label: '短信', value: 'sms' },
+            { label: '系统消息', value: 'system' }
+          ]
+        },
+        event: {
+          visible: (val: any, formValue: any) => {
+            return formValue.advanced?.notify?.enable === true
+          }
+        }
+      },
+      // 流程通知
+      'notice.approve': {
+        title: '审批通知',
+        control: 'a-textarea',
+        props: {
+          placeholder: '审批通知内容',
+          rows: 3
+        },
+        event: {
+          visible: (val: any, formValue: any) => {
+            return ['oa-initiate', 'oa-archive'].indexOf(formValue.shape) === -1
+          }
+        }
+      },
+      'notice.complete': {
+        title: '完成通知',
+        control: 'a-textarea',
+        props: {
+          placeholder: '流程完成通知内容',
+          rows: 3
+        }
+      }
+    }
+  })
+})
+
 /**
  * 注册节点操作
  */
@@ -110,6 +287,25 @@ registerOpts({
   // click:()=>{                           //点击事件，默认：添加节点，覆盖后仅触发点击事件
   //   alert(22)
   // }
+})
+
+// 注册OA审批节点操作
+const oaNodeColors: Record<string, string> = {
+  'oa-initiate': '#1890ff',
+  'oa-department': '#52c41a',
+  'oa-leader': '#722ed1',
+  'oa-general-manager': '#fa8c16',
+  'oa-finance': '#faad14',
+  'oa-archive': '#8c8c8c'
+}
+
+oaNodeTypes.forEach(type => {
+  registerOpts({
+    name: type.shape,
+    title: type.title,
+    icon: type.icon,
+    color: oaNodeColors[type.shape] || '#1890ff'
+  })
 })
 
 /**
@@ -126,7 +322,23 @@ const toolbar = ref<any>([
         color: '#1890ff',
       }
     },
-  }
+  },
+  // OA审批流程工具栏
+  {
+    type: 'divider',
+    location: 'left'
+  },
+  ...oaNodeTypes.map(type => ({
+    widget: type.icon,
+    name: type.shape,
+    title: type.title,
+    location: 'left',
+    props: {
+      style: {
+        color: oaNodeColors[type.shape] || '#1890ff',
+      }
+    }
+  }))
 ])
 
 /**
