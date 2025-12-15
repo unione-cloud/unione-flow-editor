@@ -3,7 +3,7 @@
     <template #default="{ data, node }">
       <div class="head" :class="`node-${node.shape}`">
         <!-- 直接使用静态图标进行测试 -->
-        <FormOutlined class="icon" />
+        <component :is="getNodeIcon(node.shape)" class="icon" />
         <span class="title">{{ data.title }}</span>
         <span v-if="data.status" class="status" :class="`status-${data.status}`">{{
           getStatusText(data.status) }}</span>
@@ -69,49 +69,6 @@ const getNodeIcon = (nodeType: string) => {
     default:
       return FormOutlined
   }
-}
-
-/**
- * 根据节点类型获取头部样式
- */
-const getHeadStyle = (nodeType: string) => {
-  const color = oaNodeColors[nodeType] || '#1890ff'
-  return {
-    'backgroundImage': `linear-gradient(to right, ${color}, ${darkenColor(color, 0.15)})`,
-    'borderLeft': `solid 2px ${color}`,
-    'borderRight': `solid 2px ${darkenColor(color, 0.15)}`
-  }
-}
-
-/**
- * 根据节点类型获取身体样式
- */
-const getBodyStyle = (nodeType: string) => {
-  const color = oaNodeColors[nodeType] || '#1890ff'
-  return {
-    'borderLeft': `solid 2px ${color}`,
-    'borderRight': `solid 2px ${darkenColor(color, 0.15)}`,
-    'borderBottom': `solid 2px ${darkenColor(color, 0.15)}`
-  }
-}
-
-/**
- * 颜色加深函数
- */
-const darkenColor = (color: string, amount: number) => {
-  // 从十六进制颜色转换为RGB
-  const hex = color.replace('#', '')
-  const r = parseInt(hex.substring(0, 2), 16)
-  const g = parseInt(hex.substring(2, 4), 16)
-  const b = parseInt(hex.substring(4, 6), 16)
-
-  // 加深颜色
-  const newR = Math.max(0, Math.floor(r * (1 - amount)))
-  const newG = Math.max(0, Math.floor(g * (1 - amount)))
-  const newB = Math.max(0, Math.floor(b * (1 - amount)))
-
-  // 转换回十六进制
-  return `#${newR.toString(16).padStart(2, '0')}${newG.toString(16).padStart(2, '0')}${newB.toString(16).padStart(2, '0')}`
 }
 
 /**
