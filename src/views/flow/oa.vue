@@ -374,4 +374,8 @@ onMounted(() => {
   height: 100%;
   overflow: hidden;
 }
+
+:deep(.unione-flow-node-opts) {
+  width: 140px;
+}
 </style>
