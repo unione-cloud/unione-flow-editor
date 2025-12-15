@@ -17,6 +17,15 @@ export const local: Array<MenuItem> = [
       icon: 'PartitionOutlined'
     },
     component: () => import('@/views/flow/editor.vue')
+  },
+  {
+    id: 'oa',
+    title: 'OA审批',
+    path: '/oa',
+    meta: {
+      icon: 'PartitionOutlined'
+    },
+    component: () => import('@/views/flow/oa.vue')
   }
 ]
 
@@ -55,7 +64,7 @@ export const router = createRouter({
 })
 
 //路由守卫
-const whiteRouteName: Array<string> = ['NotFound', 'login', 'flow', 'home']
+const whiteRouteName: Array<string> = ['NotFound', 'login', 'flow', 'home', 'oa']
 router.beforeEach((to, from, next) => {
   // ...
   // 返回 false 以取消导航

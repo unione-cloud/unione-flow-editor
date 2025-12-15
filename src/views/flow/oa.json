@@ -2,6 +2,26 @@
   "nodes": [
     {
       "data": {
+        "title": "开始",
+        "sn": "start"
+      },
+      "sn": "start",
+      "types": "start",
+      "title": "开始",
+      "attr": {
+        "parent": "group1",
+        "position": {
+          "x": 69.99999999999977,
+          "y": 161.5
+        },
+        "size": {
+          "width": 80,
+          "height": 30
+        }
+      }
+    },
+    {
+      "data": {
         "title": "公文发起",
         "description": "发起一个新的公文审批流程",
         "formType": "dynamic",
@@ -12,8 +32,8 @@
       "title": "公文发起",
       "attr": {
         "position": {
-          "x": 60,
-          "y": 100
+          "x": 220,
+          "y": 120
         },
         "size": {
           "width": 220,
@@ -35,8 +55,8 @@
       "title": "部门审批",
       "attr": {
         "position": {
-          "x": 350,
-          "y": 100
+          "x": 510,
+          "y": 120
         },
         "size": {
           "width": 220,
@@ -58,8 +78,8 @@
       "title": "领导审批",
       "attr": {
         "position": {
-          "x": 650,
-          "y": 100
+          "x": 810,
+          "y": 120
         },
         "size": {
           "width": 220,
@@ -81,8 +101,8 @@
       "title": "总经理审批",
       "attr": {
         "position": {
-          "x": 990,
-          "y": 100
+          "x": 1150,
+          "y": 120
         },
         "size": {
           "width": 220,
@@ -104,8 +124,8 @@
       "title": "财务审批",
       "attr": {
         "position": {
-          "x": 650,
-          "y": 300
+          "x": 810,
+          "y": 320
         },
         "size": {
           "width": 220,
@@ -125,8 +145,8 @@
       "title": "归档",
       "attr": {
         "position": {
-          "x": 990,
-          "y": 300
+          "x": 1150,
+          "y": 320
         },
         "size": {
           "width": 220,
@@ -144,8 +164,8 @@
       "title": "结束",
       "attr": {
         "position": {
-          "x": 1060,
-          "y": 520
+          "x": 1220,
+          "y": 540
         },
         "size": {
           "width": 80,
@@ -273,6 +293,19 @@
         "target": {
           "cell": "d89c29cc-ab3c-4895-9f4e-beaca5a78e73",
           "port": "top"
+        }
+      }
+    },
+    {
+      "sn": "b8fb5a28-d066-4226-a103-5085dec4c116",
+      "attr": {
+        "source": {
+          "cell": "start",
+          "port": "right"
+        },
+        "target": {
+          "cell": "node-1",
+          "port": "left"
         }
       }
     }
