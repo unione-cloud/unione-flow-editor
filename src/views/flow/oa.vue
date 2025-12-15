@@ -312,6 +312,7 @@ oaNodeTypes.forEach(type => {
  * 注册工具栏
  */
 const toolbar = ref<any>([
+  { name: 'end', index: 20 },
   {
     widget: 'AndroidOutlined',            //工具栏图标
     name: 'custom',                       //操作名称，和节点标识保持一致
@@ -325,8 +326,11 @@ const toolbar = ref<any>([
   },
   // OA审批流程工具栏
   {
-    type: 'divider',
-    location: 'left'
+    widget: 'a-divider',
+    location: 'left',
+    props: {
+      type: 'vertical',
+    }
   },
   ...oaNodeTypes.map(type => ({
     widget: type.icon,
